@@ -1,0 +1,28 @@
+{
+  "name": "The Guard Room",
+  "author": "Furroland",
+  "version": 1,
+  "size": { "cols": 12, "rows": 12 },
+  "mode": "realtime",
+  "pom": { "color": "#3b82f6" },
+  "tiles": [
+    "############",
+    "#S...LL.?..#",
+    "#.#..LL..H.#",
+    "#...#LL...##",
+    "#....<.....#",
+    "#..#.LL.C#H#",
+    "#....LL..H##",
+    "##...L.....#",
+    "#...#LL.#..#",
+    "#..P.LL....#",
+    "#.#..LL#...#",
+    "#F...LL.#P.#"
+  ],
+  "powers": ["bridge", "shots"],
+  "entities": [
+    { "kind": "boulder", "x": 7, "y": 6 },
+    { "kind": "spitter", "x": 7, "y": 11 },
+    { "kind": "gazer", "x": 10, "y": 11, "facing": "left" }
+  ]
+}

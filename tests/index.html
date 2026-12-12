@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Furroland — tests</title>
+<style>
+  body { background: #0e1118; color: #e8edf6; font: 15px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 0; padding: 22px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  #summary { font-size: 17px; margin-bottom: 14px; }
+  .pass { color: #5ce6a8; }
+  .fail { color: #ff5f6d; }
+  .failures { white-space: pre-wrap; background: #171d29; border: 1px solid #2c3547; border-radius: 8px; padding: 12px; }
+  .groups { color: #97a3b8; margin-top: 16px; }
+  #state { color: #ffd76a; }
+</style>
+</head>
+<body>
+<h1>Furroland — rule tests</h1>
+<div id="state">running…</div>
+<div id="summary"></div>
+<div id="failures" class="failures"></div>
+<div id="groups" class="groups"></div>
+
+<script type="module">
+  const out = (id, text) => { document.getElementById(id).textContent = text; };
+  try {
+    const mod = await import('./run.js');
+    const r = await mod.runAll();
+    out('state', '');
+    const s = document.getElementById('summary');
+    s.innerHTML = `<span class="${r.failed ? 'fail' : 'pass'}">${r.passed}/${r.total} passed</span>` +
+      (r.failed ? `, <span class="fail">${r.failed} failed</span>` : '');
+    out('failures', r.failures.join('\n\n'));
+    document.getElementById('failures').style.display = r.failed ? 'block' : 'none';
+    window.TEST_RESULTS = r;
+  } catch (e) {
+    out('state', 'harness error');
+    out('failures', String(e && e.stack ? e.stack : e));
+    window.TEST_RESULTS = { total: 0, passed: 0, failed: 1, failures: [String(e)] };
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "The Ice Mill",
+  "author": "Furroland",
+  "version": 1,
+  "mode": "realtime",
+  "size": { "cols": 12, "rows": 12 },
+  "tiles": [
+    "############",
+    "#S...=.##.H#",
+    "#.#.=.##.#.#",
+    "#..#=.22#.P#",
+    "#..#=H22#..#",
+    "#...E.22...#",
+    "#.HE.G22.#.#",
+    "#...=.22..C#",
+    "#==.=.22#..#",
+    "#.P.=.22...#",
+    "#..#..WW..F#",
+    "############"
+  ],
+  "entities": [
+    { "kind": "warden", "x": 8, "y": 9 },
+    { "kind": "hopper", "x": 9, "y": 7 },
+    { "kind": "charger", "x": 8, "y": 6 }
+  ],
+  "powers": ["blast"],
+  "pom": { "color": "#3b82f6" },
+  "lives": 3,
+  "hint": "Two crates bridge the race, or push the shell in and ride it. The mill takes the current south; the ice lane takes you further than you meant to go."
+}

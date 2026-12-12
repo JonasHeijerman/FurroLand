@@ -1,0 +1,28 @@
+{
+  "name": "The Whistle Fields",
+  "author": "Furroland",
+  "version": 1,
+  "size": { "cols": 12, "rows": 12 },
+  "mode": "realtime",
+  "pom": { "color": "#3b82f6" },
+  "powers": ["flip"],
+  "tiles": [
+    ",,,,,,,,,,,,",
+    ",.T......T.,",
+    "S..~~~~~.H.,",
+    ",..~~#~~...,",
+    ",..~~~~~..?,",
+    ",,,,,,,,,,,,",
+    ",>^^^^^^^^.,",
+    ",...oP.o...,",
+    ",..*....*..,",
+    ",,,,,,,,,,,,",
+    "..H.....T..F",
+    ",,,,,,,,,,,,"
+  ],
+  "entities": [
+    { "kind": "warden", "x": 10, "y": 10, "facing": "left", "axis": "x", "sight": 3 },
+    { "kind": "spitter", "x": 3, "y": 1, "facing": "right", "axis": "x" },
+    { "kind": "boulder", "x": 7, "y": 2, "axis": "x" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "maps": [
+    { "file": "01-first-steps.json", "name": "First Steps", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["walk", "rocks", "water"] },
+    { "file": "02-lava-crossing.json", "name": "Lava Crossing", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["lava", "bridges", "hearts"] },
+    { "file": "03-crate-river.json", "name": "Crate River", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["push", "water", "puzzle"] },
+    { "file": "04-rocky-pass.json", "name": "Rocky Pass", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["creatures", "lava"] },
+    { "file": "05-gazer-hall.json", "name": "Gazer Hall", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["stare", "push", "puzzle"] },
+    { "file": "06-the-last-heart.json", "name": "The Last Heart", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["hearts", "chest", "key", "skull"] },
+    { "file": "07-the-egg-run.json", "name": "The Egg Run", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["current", "egg", "water"] },
+    { "file": "08-slow-walk.json", "name": "Slow Walk", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["turn", "creatures"] },
+    { "file": "09-the-whistle-fields.json", "name": "The Whistle Fields", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["grass", "arrows", "power", "warden"] },
+    { "file": "10-the-turning-tide.json", "name": "The Turning Tide", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["current", "egg", "chest", "key"] },
+    { "file": "11-the-slipway.json", "name": "The Slipway", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["ice", "slide", "grass", "arrow", "power"] },
+    { "file": "12-the-guard-room.json", "name": "The Guard Room", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["lava", "bridge", "arrow", "power", "creatures"] },
+    { "file": "13-upstream-downstream.json", "name": "Upstream, Downstream", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["water", "current", "egg", "grass", "power", "creatures"] },
+    { "file": "14-the-ice-mill.json", "name": "The Ice Mill", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["ice", "current", "egg", "push", "chest", "key"] },
+    { "file": "15-the-hollow-wood.json", "name": "The Hollow Wood", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["grass", "trees", "push", "shield", "warden", "chest", "key"] }
+  ]
+}

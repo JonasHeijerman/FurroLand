@@ -1,0 +1,31 @@
+{
+  "name": "The Slipway",
+  "author": "Furroland",
+  "version": 1,
+  "size": { "cols": 12, "rows": 12 },
+  "mode": "realtime",
+  "pom": { "color": "#3b82f6" },
+  "tiles": [
+    "############",
+    "#S====#====#",
+    "#####.####,#",
+    "#==#=======#",
+    "##########.#",
+    "#=======#==#",
+    "#########v##",
+    "#===#======#",
+    "#####PC#####",
+    "#.=====#==##",
+    "#.##########",
+    "#=..W=====F#"
+  ],
+  "powers": ["emerald"],
+  "entities": [
+    { "kind": "heart", "x": 3, "y": 1 },
+    { "kind": "heart", "x": 8, "y": 3 },
+    { "kind": "heart", "x": 6, "y": 7 },
+    { "kind": "shotHeart", "x": 10, "y": 1 },
+    { "kind": "charger", "x": 8, "y": 1 },
+    { "kind": "hopper", "x": 9, "y": 1 }
+  ]
+}

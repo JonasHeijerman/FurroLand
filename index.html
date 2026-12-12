@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Furroland — a Pom's walk</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" id="logoMark" aria-hidden="true"></span>
+      <span class="title">Furroland</span>
+      <span class="subtitle">a Pom's walk</span>
+    </div>
+    <nav class="nav">
+      <button data-nav="play" class="tab is-active">Play</button>
+      <button data-nav="levels">Levels</button>
+      <button data-nav="editor">Editor</button>
+      <button data-nav="help">Help</button>
+      <button id="muteBtn" class="icon" title="Mute (M)">♪</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============================ PLAY ============================ -->
+    <section id="screen-play" class="screen is-active">
+      <div class="hud" id="hud">
+        <div class="hud-group">
+          <span class="hud-label">Level</span>
+          <span class="hud-value" id="hudLevel">—</span>
+          <span class="hud-tag" id="hudMode" hidden>turn-based</span>
+        </div>
+        <div class="hud-group">
+          <span class="hud-label">Lives</span>
+          <span class="hud-value" id="hudLives">♥♥♥</span>
+        </div>
+        <div class="hud-group">
+          <span class="hud-label">Hearts</span>
+          <span class="hud-value" id="hudHearts">0/0</span>
+        </div>
+        <div class="hud-group">
+          <span class="hud-label">Shots</span>
+          <span class="hud-value" id="hudShots">0</span>
+        </div>
+        <div class="hud-group">
+          <span class="hud-label">Powers</span>
+          <span class="hud-value" id="hudPowers">—</span>
+        </div>
+        <div class="hud-group">
+          <span class="hud-label">Time</span>
+          <span class="hud-value" id="hudTime">0:00</span>
+        </div>
+        <div class="hud-group">
+          <span class="hud-label">Moves</span>
+          <span class="hud-value" id="hudMoves">0</span>
+        </div>
+        <div class="hud-group">
+          <span class="hud-label">Score</span>
+          <span class="hud-value" id="hudScore">0</span>
+        </div>
+        <div class="hud-group">
+          <span class="hud-label">Best</span>
+          <span class="hud-value" id="hudBest">—</span>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas id="board" width="528" height="528"></canvas>
+        <div class="toast" id="toast"></div>
+
+        <div class="overlay" id="overlay" hidden>
+          <div class="overlay-card">
+            <h2 id="overlayTitle">Level clear</h2>
+            <p id="overlayBody">Nice walking.</p>
+            <div class="overlay-actions">
+              <button id="overlayPrimary">Next level</button>
+              <button id="overlaySecondary" class="ghost">Replay</button>
+              <button id="overlayThird" class="ghost" hidden></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="dpad" id="dpad">
+          <button data-dir="up" class="dpad-btn up">▲</button>
+          <button data-dir="left" class="dpad-btn left">◀</button>
+          <button data-dir="down" class="dpad-btn down">▼</button>
+          <button data-dir="right" class="dpad-btn right">▶</button>
+        </div>
+        <div class="action-buttons">
+          <button id="btnShot" class="action">Shot <span class="kbd">Space</span></button>
+          <button id="btnPower" class="action">Power <span class="kbd">E</span></button>
+          <button id="btnUndo" class="action">Undo <span class="kbd">U</span></button>
+          <button id="btnRestart" class="action">Restart <span class="kbd">R</span></button>
+          <button id="btnEdit" class="action" title="Open this level in the editor">Edit</button>
+          <button id="btnPause" class="action">Pause <span class="kbd">P</span></button>
+        </div>
+      </div>
+
+      <p class="hintline">
+        <span class="keys">Arrows or WASD to walk · Space fires a magic shot · E uses a power · U undo · R restart · P pause · M mute</span>
+        <span class="touch">Swipe the board or use the pad to walk · tap the board for a magic shot · Shot, Power, Undo and Restart are the buttons beside it</span>
+      </p>
+    </section>
+
+    <!-- ============================ LEVELS ============================ -->
+    <section id="screen-levels" class="screen">
+      <h2>Levels</h2>
+      <p class="lede">Every level is a small JSON file. Play the shipped set, drop in one of your own,
+        or paste a share link.</p>
+      <p class="progress" id="levelProgress"></p>
+      <div id="levelList" class="level-list"></div>
+      <div class="import-box">
+        <h3>Load your own map</h3>
+        <p class="lede">Drag a <code>.json</code> map file anywhere onto this page, or paste one below.</p>
+        <textarea id="pasteMap" rows="10" spellcheck="false" placeholder='{ "name": "My level", "tiles": ["............"] }'></textarea>
+        <div class="row">
+          <button id="btnPasteLoad">Load pasted map</button>
+          <button id="btnDropPick">Choose file…</button>
+          <input type="file" id="filePick" accept="application/json,.json" hidden>
+        </div>
+        <pre id="importErrors" class="errors" hidden></pre>
+      </div>
+    </section>
+
+    <!-- ============================ EDITOR ============================ -->
+    <section id="screen-editor" class="screen">
+      <h2>Map editor</h2>
+      <p class="lede">Paint the board, place creatures, playtest instantly, then export a map file
+        or a share link.</p>
+      <div class="editor-wrap">
+        <div class="editor-side">
+          <div class="field">
+            <label>Name <input id="edName" type="text" value="My level"></label>
+            <label>Author <input id="edAuthor" type="text" value=""></label>
+            <label class="inline">Size
+              <input id="edCols" type="number" min="4" max="40" value="12"> ×
+              <input id="edRows" type="number" min="4" max="40" value="12">
+            </label>
+            <label>Pom colour <input id="edColor" type="color" value="#3b82f6"></label>
+            <label class="inline">Clock
+              <select id="edMode">
+                <option value="realtime">Real-time</option>
+                <option value="turn">Turn-based</option>
+              </select>
+            </label>
+          </div>
+          <div class="field">
+            <label>Powers
+              <span class="sub">what the <code>P</code> framers grant, in reading order</span>
+            </label>
+            <div class="chips" id="edPowers"></div>
+          </div>
+          <div class="palette" id="edPalette"></div>
+          <div class="row wrap">
+            <button id="edPlay">Playtest</button>
+            <button id="edProve">Prove it solvable</button>
+            <button id="edClear">Clear</button>
+            <button id="edRandom">Randomise</button>
+          </div>
+          <div class="row wrap">
+            <button id="edDownload">Download .json</button>
+            <button id="edCopy">Copy JSON</button>
+            <button id="edShare">Copy share link</button>
+          </div>
+          <pre id="edErrors" class="errors" hidden></pre>
+          <pre id="edOk" class="ok" hidden></pre>
+        </div>
+        <div class="editor-main">
+          <canvas id="editorCanvas" width="528" height="528"></canvas>
+          <label class="as-text">Tiles as text
+            <textarea id="edText" rows="13" spellcheck="false"></textarea>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ HELP ============================ -->
+    <section id="screen-help" class="screen">
+      <h2>How to play</h2>
+      <div class="help-grid">
+        <div>
+          <h3>The walk</h3>
+          <p>Steer the Pom one tile at a time, horizontally or vertically. Reach the exit tile to
+            clear the level. If the level has hearts, you must take every one of them before the
+            exit unlocks.</p>
+          <h3>Controls</h3>
+          <p><kbd>&#8593;</kbd> <kbd>&#8595;</kbd> <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> or
+            <kbd>WASD</kbd> walk, <kbd>Space</kbd> fires a magic shot, <kbd>E</kbd> spends a power,
+            <kbd>U</kbd> undoes one step, <kbd>R</kbd> restarts, <kbd>P</kbd> pauses, <kbd>M</kbd>
+            mutes. On a touch screen swipe the board to walk, tap it for a magic shot, or use the pad
+            and the buttons below it.</p>
+          <h3>Push, never pull</h3>
+          <p>Emerald Framers can be shoved one tile at a time — one per push. Push one into water
+            and it sinks and becomes a footing, which is usually the only way across. You can never
+            pull one back, so undo exists.</p>
+          <p>A crate is also a wall that monsters cannot see past. Fire and swords stop against it,
+            so a crate shoved along an open lane is a shield: walk behind it and a Warden — which
+            cannot be shot or blasted — cannot touch you. <em>The Hollow Wood</em> is the lesson.</p>
+          <h3>Ice and currents</h3>
+          <p>Ice gives you no footing: step onto it and you slide on until rock, a creature, an
+            arrow or the edge of the board stops you. Plan which end of a lane you are heading
+            for, because you cannot stop halfway down it. A current nudges everything afloat —
+            eggs, monster balls and the shell you are riding — one tile at a time, so water is a
+            clock as well as a hazard. Push a shell into the water and you go with it: that is how
+            you cross a race you have not bridged.</p>
+          <h3>Two clocks</h3>
+          <p>Most levels run in real time. A level tagged <em>turn</em> waits for you instead: the
+            world takes exactly one step for every step you take.</p>
+          <h3>Magic shots</h3>
+          <p>Some hearts secretly hold two magic shots. A shot rolls a creature up into a ball you
+            can push around; a second shot knocks it clean off the board. Balls crack and hatch
+            back into creatures after a few seconds. A knocked-out monster returns home — unless
+            you have covered its home tile, in which case it comes back through a warp hole, or
+            not at all.</p>
+          <h3>Powers</h3>
+          <p>Power Framers grant one use each: build a bridge, place an Emerald Framer, flip a
+            one-way arrow, blast every monster off the board, or refill your shots.</p>
+        </div>
+        <div>
+          <h3>Hazards</h3>
+          <ul class="legend" id="helpTiles"></ul>
+          <h3>Creatures</h3>
+          <ul class="legend" id="helpCreatures"></ul>
+        </div>
+      </div>
+      <p class="lede credit">Built as a homage to <em>Eggerland</em> (HAL Laboratory, 1985 MSX /
+        1987 Famicom Disk System, released in the West as <em>The Adventures of Lolo</em>).</p>
+    </section>
+
+  </main>
+</div>
+
+<!-- The whole interface is built by src/main.js, and every browser refuses ES modules and fetch()
+     on a file:// page. A double-clicked index.html would otherwise be a blank board with dead
+     buttons and no hint why. -->
+<script>
+  (function () {
+    function complain(why) {
+      const host = document.querySelector('main');
+      if (!host || document.querySelector('.bootError')) return;
+      const box = document.createElement('div');
+      box.className = 'bootError';
+      const h = document.createElement('strong');
+      h.textContent = why;
+      const p1 = document.createElement('p');
+      p1.textContent = 'Furroland loads its code and its maps as modules, which browsers only allow over http. ' +
+        'Start the small server that sits beside this file:';
+      const pre = document.createElement('pre');
+      pre.textContent = 'cd furroland\npowershell -ExecutionPolicy Bypass -File .\\serve.ps1';
+      const p2 = document.createElement('p');
+      p2.textContent = 'then open ';
+      const b = document.createElement('b');
+      b.textContent = 'http://localhost:8137/';
+      p2.appendChild(b);
+      box.append(h, p1, pre, p2);
+      host.prepend(box);
+    }
+    if (location.protocol === 'file:') {
+      if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', () => complain('This page needs a web server.'));
+      else complain('This page needs a web server.');
+      return;
+    }
+    window.addEventListener('load', () => setTimeout(() => { if (!window.FURROLAND) complain('The game code did not load.'); }, 1500));
+  })();
+</script>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

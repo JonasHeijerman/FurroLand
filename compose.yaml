@@ -1,0 +1,16 @@
+# Serves Furroland on the external "web" network so a reverse proxy (Caddy)
+# can forward to furroland:8000. Create the network once if it is missing:
+#   docker network create web
+services:
+  furroland:
+    build: .
+    restart: unless-stopped
+    expose:
+      - "8000"
+    networks:
+      - web
+
+networks:
+  web:
+    external: true
+    name: web

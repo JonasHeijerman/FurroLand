@@ -1,0 +1,32 @@
+{
+  "name": "The Hollow Wood",
+  "author": "Furroland",
+  "version": 1,
+  "mode": "realtime",
+  "size": { "cols": 12, "rows": 12 },
+  "tiles": [
+    "############",
+    "#S...#.oP.H#",
+    "#.#..#.#...#",
+    "#...TTT....#",
+    "#...THT....#",
+    "#.#.T.T...##",
+    "#,,,,,,,,,.#",
+    "#######...##",
+    "#o........##",
+    "#.C.#P.#H.##",
+    "#H...#...>F#",
+    "############"
+  ],
+  "entities": [
+    { "kind": "crate", "x": 3, "y": 6 },
+    { "kind": "warden", "x": 10, "y": 6 },
+    { "kind": "skull", "x": 9, "y": 9 },
+    { "kind": "heave", "x": 9, "y": 3 },
+    { "kind": "hopper", "x": 4, "y": 2 }
+  ],
+  "powers": ["emerald", "shots"],
+  "pom": { "color": "#3b82f6" },
+  "lives": 3,
+  "hint": "A warden cannot be shot or blasted, and its sword outruns nothing but a crate. Shove one along the grass and walk behind it."
+}

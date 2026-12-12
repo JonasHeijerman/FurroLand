@@ -1,0 +1,26 @@
+{
+  "name": "Lava Crossing",
+  "author": "Furroland",
+  "version": 1,
+  "size": { "cols": 12, "rows": 12 },
+  "mode": "realtime",
+  "pom": { "color": "#3b82f6" },
+  "tiles": [
+    "############",
+    "#H........H#",
+    "#..........#",
+    "#.LL....LL.#",
+    "#.LL....LL.#",
+    "#..........#",
+    "##BBBBBBBB##",
+    "#..........#",
+    "#.LL....LL.#",
+    "#.H......H.#",
+    "#S........F#",
+    "############"
+  ],
+  "entities": [
+    { "kind": "spitter", "x": 5, "y": 5, "facing": "up" },
+    { "kind": "hopper", "x": 6, "y": 7 }
+  ]
+}
