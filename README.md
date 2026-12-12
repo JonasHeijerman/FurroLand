@@ -6,6 +6,10 @@ past hazards and creatures. Modelled on Eggerland (*The Adventures of Lolo*, HAL
 No build step, no dependencies, no bundler: plain ES modules, Canvas 2D, and every piece of art and
 sound generated in code.
 
+The look is chunky 8-bit with painterly detail: every tile, item and creature is a hand-drawn pixel
+grid turned into a cached bitmap — grain, bevels and a warm torch-lit vignette over the board — so
+nothing is a flat vector and nothing is a downloaded image either. See `src/render/PixelArt.js`.
+
 ## Running it
 
 **The game needs a web address, not a double-click.** `index.html` loads one ES module
@@ -60,7 +64,7 @@ Both suites report themselves to a window global, so they run in any browser:
   and the simulation, plus every shipped map re-validated and re-proved.
 - **Integration** — open <http://localhost:8137/#selftest> and wait about 100 seconds. A bot plays
   the shipped levels through the real input path and checks the editor, share links, progression and
-  the cards at the end of a run. 66 checks. `window.SELFTEST` has the result.
+  the cards at the end of a run. 67 checks. `window.SELFTEST` has the result.
 
 ## Making a map
 

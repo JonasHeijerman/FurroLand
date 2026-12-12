@@ -1088,6 +1088,32 @@ export async function runIntegration(F) {
   });
   await settle();
 
+  await F.playIndex(0);
+  check('a real press on a card button is not claimed by the board', () => {
+    if (botSolve() !== 'won') throw new Error(`the bot ended '${S().status}'`);
+    if (settleCard() !== 'won') throw new Error(`no win card: hud '${F.hud.status}'`);
+    // A real mouse press on the button bubbles to the stage; if the stage claims it with pointer
+    // capture the follow-up click is retargeted away and the button silently does nothing.
+    const btn = F.hud.el.overlayPrimary;
+    btn.dispatchEvent(new PointerEvent('pointerdown', {
+      bubbles: true, cancelable: true, pointerId: 42, isPrimary: true, clientX: 0, clientY: 0,
+    }));
+    if (F.input.armed) {
+      throw new Error('the stage claimed the press on a card button and would steal its click');
+    }
+    const stage = document.getElementById('stage');
+    stage.dispatchEvent(new PointerEvent('pointerdown', {
+      bubbles: true, cancelable: true, pointerId: 43, isPrimary: true, clientX: 10, clientY: 10,
+    }));
+    if (!F.input.armed) throw new Error('a press on the board no longer arms a swipe');
+    stage.dispatchEvent(new PointerEvent('pointerup', {
+      bubbles: true, cancelable: true, pointerId: 43, isPrimary: true, clientX: 10, clientY: 10,
+    }));
+    press(0);
+    return 'a card button keeps its click; the board still swipes';
+  });
+  await settle();
+
   // ---------------------------------------------------------------- touch
   group = 'touch';
   await playLevel(0);

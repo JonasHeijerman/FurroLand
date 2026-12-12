@@ -7,12 +7,65 @@ Paused on request. This file is a hand-off note, not part of the game. Delete it
 | Suite | Result | How |
 | --- | --- | --- |
 | Unit (`furroland/tests/index.html` → `window.TEST_RESULTS`) | **139 / 139** | reload, wait ~35 s |
-| Integration (`http://localhost:8137/#selftest` → `window.SELFTEST`) | **66 / 66** | reload, wait ~100 s |
+| Integration (`http://localhost:8137/#selftest` → `window.SELFTEST`) | **67 / 67** | reload, wait ~110 s |
 
-Static server: `furroland/serve.ps1`, port 8137. Nothing is committed — the workspace is not a git
-repo. `README.md` now says how to run it, which matters: the game will not start from a
+Static server: `furroland/serve.ps1`, port 8137. The repo lives at `furroland/.git` and tracks
+`origin/main` on GitHub (`JonasHeijerman/FurroLand`, public); `git` is at
+`C:\Users\jonas\AppData\Local\Programs\Git\cmd\git.exe` and the portable `gh` at
+`C:\Users\jonas\AppData\Local\Temp\opencode\gh\bin\gh.exe` (authenticated). Push with the gh
+credential helper — never a bare `git credential fill`, GCM hangs on interactive prompts here.
+`README.md` now says how to run it, which matters: the game will not start from a
 double-clicked `index.html` (ES modules and `fetch` are refused on `file://`), and the page says so
 in a red panel instead of sitting there blank.
+
+## The dead card buttons, root cause (fixed)
+
+`Input.attach` called `setPointerCapture` on `#stage` for every pointerdown, so a real click on an
+overlay button was retargeted to the board and the button never saw it. `Input` now ignores presses
+that start on `button, a, input, textarea, select, label, .overlay-card` and tracks `input.armed`
+for the test hooks. The integration suite pins it: *"a real press on a card button is not claimed
+by the board"*. Verified live with a real browser click — win card → Level select → the screen
+switches.
+
+## Five more maps (16–20)
+
+| # | Name | Teaches |
+| --- | --- | --- |
+| 16 | The Thorn Garden | spikes cost a life but are walkable; the ends of a thorn hedge are free |
+| 17 | Gallery of Gazers | a stare lights the row it faces; a crate parked in the light makes shadow past it |
+| 18 | Heavy Lifting | a Heave shoves rather than bites; line up and be walked down a row |
+| 19 | Night Shift | turn mode; three hearts open the gate and wake the Skull |
+| 20 | The Long Way Home | hearts gate the chest, the chest gives the key, the Spitter wakes on the last heart |
+
+All five are in `maps/index.json`, in the unit suite's `SHIPPED` list, and were proved with
+`solveStatic` (18/17/18/23/27 presses) — then replayed through the real `Rules`/`Sim` the way the
+cross-check test does, so the gazer and spitter beams cannot cross a proof path unnoticed. Map 17
+was re-walked by hand in the browser: the proof path survives the lit row because the crate stops
+the stare short of it. Map 20's second crate was removed during design — a crate can be shoved onto
+the finish tile, which the solver would "win" and the real rules cannot.
+
+## The graphics overhaul
+
+Every sprite is now a bitmap. `src/render/PixelArt.js` is the factory: character grids (or small
+raster recipes for circles) are painted once into offscreen canvases at device resolution, grain
+with seeded noise, carved with an edge bevel (warm light top-left, cool shadow bottom-right), and
+cached by key — `Sprites.validateGrids()` is a dev-time check that every grid is rectangular and
+every character resolves. `Renderer.fit` calls `setPixelScale(dpr)` and clears the cache whenever
+the backing size changes, and draws with smoothing off, so pixels stay crisp at 22–64 px tiles on
+any DPR.
+
+- Tiles: masonry floor with grout and cracks, dressed stone, crawling ripples, a lava crust whose
+  cracks cycle through three heats, plank bridge, stippled sand, sheened ice, grass blades, tree
+  canopy, metal spikes on a slab, a rune-ringed warp hole, water with marching chevrons for currents,
+  gold arrows on floor.
+- Items and beasts: crates with bolts, speckled eggs, pulsing hearts, jewel boxes, keys, power orbs,
+  and a full roster redrawn as pixel art — the Skull's sockets smoulder when it wakes.
+- The Pom is a 24×24 raster per (colour, facing, expression): fur fringe with per-sector strand
+  jitter, a top-left key light, big white eyes with pupils that lean where it looks, plus blink and
+  X-eye states. Colour is still one config value; the whole coat derives from it.
+- The exit is a lantern-gold doorway when unlocked and barred stone when not, and a new ambient
+  pass lays a torch-glow over the board with drifting dust motes — the Indy note the whole set was
+  asked for.
 
 ## The cards at the end of a run
 
@@ -133,9 +186,9 @@ its cheap pass says nothing and its `prove` button says 35 presses.
 
 ## Next actions, if work resumes
 
-1. Nothing is broken; the obvious gap is breadth, not correctness. Underused pieces: `heave` appears
-   on 1 map, `gazer` on 3, warp holes (`o`) on 3, one-way arrows 1 each. A map or two built around a
-   current *and* a heave, or a gazer watching a flow, would exercise the new model too.
+1. Nothing is broken; the obvious gap is breadth, not correctness. Underused pieces: warp holes
+   (`o`) on 3 maps, one-way arrows on 2, `shotHeart` (`?`) on 1. A map built around a warp pair, or
+   a shot-heart run, would exercise the rest of the model.
 2. The strict tide is a fixed 2 presses per turn; the real ratio is 320/115 ≈ 2.78. A route that
    needs three presses between pushes is currently missed (`unsolvable` stays a proof, `solved` stays
    walkable, so this only costs routes). Fixing it means a phase in the key — 64 values — probably not

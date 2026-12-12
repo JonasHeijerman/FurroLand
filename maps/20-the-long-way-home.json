@@ -1,0 +1,29 @@
+{
+  "name": "The Long Way Home",
+  "author": "Furroland",
+  "version": 1,
+  "mode": "realtime",
+  "size": { "cols": 12, "rows": 12 },
+  "tiles": [
+    "############",
+    "#S.....P...#",
+    "#.##.##.##.#",
+    "#..H...C...#",
+    "#.##.##.##.#",
+    "#.....oE...#",
+    "#.##.##.##.#",
+    "#....H.....#",
+    "#.##.##.##.#",
+    "#.........F#",
+    "#..........#",
+    "############"
+  ],
+  "entities": [
+    { "kind": "spitter", "x": 4, "y": 1, "facing": "down" },
+    { "kind": "charger", "x": 2, "y": 7 }
+  ],
+  "powers": ["shots"],
+  "pom": { "color": "#3b82f6" },
+  "lives": 3,
+  "hint": "Take both hearts and the Spitter wakes — its fire owns corridor four. The box wants every heart before it gives up the key."
+}

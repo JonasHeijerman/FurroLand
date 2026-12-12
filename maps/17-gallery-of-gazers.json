@@ -1,0 +1,29 @@
+{
+  "name": "Gallery of Gazers",
+  "author": "Furroland",
+  "version": 1,
+  "mode": "realtime",
+  "size": { "cols": 12, "rows": 12 },
+  "tiles": [
+    "############",
+    "#S.........#",
+    "#..........#",
+    "#...E..E...#",
+    "####.##.####",
+    "............",
+    "#..........#",
+    "#..........#",
+    "#..*....*..#",
+    "#.........F#",
+    "#..........#",
+    "############"
+  ],
+  "entities": [
+    { "kind": "gazer", "x": 0, "y": 5, "facing": "right" },
+    { "kind": "hopper", "x": 2, "y": 7 }
+  ],
+  "powers": [],
+  "pom": { "color": "#3b82f6" },
+  "lives": 3,
+  "hint": "A Gazer's stare lights the row it faces. A crate parked in the light stops it — everything past the crate is shadow."
+}

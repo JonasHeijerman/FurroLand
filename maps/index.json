@@ -14,6 +14,11 @@
     { "file": "12-the-guard-room.json", "name": "The Guard Room", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["lava", "bridge", "arrow", "power", "creatures"] },
     { "file": "13-upstream-downstream.json", "name": "Upstream, Downstream", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["water", "current", "egg", "grass", "power", "creatures"] },
     { "file": "14-the-ice-mill.json", "name": "The Ice Mill", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["ice", "current", "egg", "push", "chest", "key"] },
-    { "file": "15-the-hollow-wood.json", "name": "The Hollow Wood", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["grass", "trees", "push", "shield", "warden", "chest", "key"] }
+    { "file": "15-the-hollow-wood.json", "name": "The Hollow Wood", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["grass", "trees", "push", "shield", "warden", "chest", "key"] },
+    { "file": "16-the-thorn-garden.json", "name": "The Thorn Garden", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["spikes", "arrows", "hopper"] },
+    { "file": "17-gallery-of-gazers.json", "name": "Gallery of Gazers", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["gazer", "stare", "shield", "push"] },
+    { "file": "18-heavy-lifting.json", "name": "Heavy Lifting", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["heave", "shove", "spikes", "shortcuts"] },
+    { "file": "19-night-shift.json", "name": "Night Shift", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["turn", "hearts", "skull", "charger"] },
+    { "file": "20-the-long-way-home.json", "name": "The Long Way Home", "author": "Furroland", "size": { "cols": 12, "rows": 12 }, "tags": ["hearts", "chest", "key", "spitter", "warp", "shots"] }
   ]
 }

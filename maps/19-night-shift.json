@@ -1,0 +1,30 @@
+{
+  "name": "Night Shift",
+  "author": "Furroland",
+  "version": 1,
+  "mode": "turn",
+  "size": { "cols": 12, "rows": 12 },
+  "tiles": [
+    "############",
+    "#S.........#",
+    "#.##.##.##.#",
+    "#..H...H...#",
+    "#.##.##.##.#",
+    "#....#.....#",
+    "#.##.##.##.#",
+    "#...H....#.#",
+    "#.##.##.##.#",
+    "#.........F#",
+    "#..........#",
+    "############"
+  ],
+  "entities": [
+    { "kind": "skull", "x": 2, "y": 5 },
+    { "kind": "charger", "x": 8, "y": 5 },
+    { "kind": "hopper", "x": 5, "y": 10 }
+  ],
+  "powers": [],
+  "pom": { "color": "#3b82f6" },
+  "lives": 3,
+  "hint": "Turn mode: the world takes a step for every step you take. Three hearts open the gate — and wake the Skull, which does not forget."
+}

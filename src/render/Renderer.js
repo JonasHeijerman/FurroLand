@@ -6,7 +6,8 @@ import { creatureDef, CREATURES } from '../config/creatures.js';
 import { DEFAULTS } from '../config/defaults.js';
 import { drawTile, drawCrate, drawEgg, drawHeart, drawChest, drawKey, drawPower, drawCreature, drawBall, drawProjectile } from './Sprites.js';
 import { drawPom } from './Pom.js';
-import { withAlpha, shade } from './Palette.js';
+import { withAlpha, shade, hash01 } from './Palette.js';
+import { setPixelScale, invalidatePixelCache } from './PixelArt.js';
 
 export class Renderer {
   constructor(canvas) {
@@ -25,7 +26,13 @@ export class Renderer {
     this.cols = cols;
     this.rows = rows;
     const w = px * cols, h = px * rows;
-    this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    setPixelScale(dpr);
+    if (px !== this.tilePx || dpr !== this.dpr) invalidatePixelCache();
+    this.tilePx = px;
+    this.cols = cols;
+    this.rows = rows;
+    this.dpr = dpr;
     this.canvas.width = Math.round(w * this.dpr);
     this.canvas.height = Math.round(h * this.dpr);
     this.canvas.style.width = `${w}px`;
@@ -37,6 +44,7 @@ export class Renderer {
     const { ctx } = this;
     const s = this.tilePx;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
 
     const shake = effects ? effects.shake : 0;
     if (shake) {
@@ -139,6 +147,36 @@ export class Renderer {
     });
 
     if (effects) effects.draw(ctx);
+
+    drawAmbient(ctx, w, h, time);
+  }
+}
+
+/**
+ * The Indy pass: a warm torch-glow over the middle of the board, cool shade in the
+ * corners, and a few dust motes drifting through the light. Subtle enough to sit
+ * behind the gameplay, strong enough to make the whole board feel carved and lit.
+ */
+function drawAmbient(ctx, w, h, time) {
+  const flick = 0.022 * Math.sin(time / 137) + 0.014 * Math.sin(time / 61 + 2.1);
+  const g = ctx.createRadialGradient(
+    w / 2, h * 0.44, Math.min(w, h) * 0.18,
+    w / 2, h * 0.5, Math.max(w, h) * 0.78,
+  );
+  g.addColorStop(0, `rgba(255,196,110,${0.055 + flick})`);
+  g.addColorStop(0.52, 'rgba(255,176,92,0.012)');
+  g.addColorStop(1, 'rgba(8,5,2,0.36)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+
+  // dust motes: deterministic paths, slow drift, a couple of larger flecks
+  ctx.fillStyle = 'rgba(255,222,170,0.10)';
+  for (let i = 0; i < 14; i++) {
+    const sp = 0.004 + hash01(i + 50) * 0.007;
+    const px = (hash01(i) * w + time * sp) % w;
+    const py = (hash01(i + 9) * h + time * 0.0026 + Math.sin(time / 2400 + i) * 5) % h;
+    const sz = hash01(i + 20) > 0.72 ? 2 : 1;
+    ctx.fillRect(px, py, sz, sz);
   }
 }
 
@@ -206,29 +244,32 @@ function drawExit(ctx, x, y, s, unlocked, time) {
   arch();
   if (unlocked) {
     const pulse = 0.5 + 0.5 * Math.sin(time / 300);
+    // a lit doorway: lantern-gold, the way every treasure hunt ends
     const g = ctx.createLinearGradient(0, top, 0, bottom);
-    g.addColorStop(0, withAlpha('#a8ffe0', 0.92));
-    g.addColorStop(1, withAlpha('#2f8f68', 0.55));
+    g.addColorStop(0, '#fff3cf');
+    g.addColorStop(0.55, '#ffd27a');
+    g.addColorStop(1, '#b8862f');
     ctx.fillStyle = g;
     ctx.fill();
-    ctx.shadowColor = withAlpha('#5ce6a8', 0.55 + 0.35 * pulse);
+    ctx.shadowColor = withAlpha('#ffcf6a', 0.55 + 0.35 * pulse);
     ctx.shadowBlur = s * 0.55;
-    ctx.strokeStyle = '#e8fff5';
+    ctx.strokeStyle = '#fff6dc';
     ctx.lineWidth = Math.max(1.5, s * 0.055);
     ctx.stroke();
     ctx.shadowBlur = 0;
 
-    // A step inside the door, so it reads as a way out rather than a token.
-    ctx.fillStyle = withAlpha('#0d1117', 0.35);
+    // a step inside the door, so it reads as a way out rather than a token
+    ctx.fillStyle = withAlpha('#3a2a12', 0.4);
     ctx.fillRect(cx - r * 0.62, bottom - s * 0.14, r * 1.24, s * 0.1);
   } else {
-    ctx.fillStyle = 'rgba(120,130,150,0.26)';
+    // barred and cold: dressed stone with iron bars
+    ctx.fillStyle = 'rgba(96,88,74,0.55)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(205,214,228,0.55)';
+    ctx.strokeStyle = 'rgba(150,140,120,0.65)';
     ctx.lineWidth = Math.max(1.5, s * 0.055);
     ctx.stroke();
     ctx.clip();
-    ctx.strokeStyle = 'rgba(226,233,244,0.5)';
+    ctx.strokeStyle = 'rgba(70,64,54,0.9)';
     ctx.lineWidth = Math.max(1, s * 0.05);
     for (let i = 1; i <= 2; i++) {
       const bx = cx - r + (w * i) / 3;
@@ -237,6 +278,11 @@ function drawExit(ctx, x, y, s, unlocked, time) {
       ctx.lineTo(bx, bottom);
       ctx.stroke();
     }
+    ctx.strokeStyle = 'rgba(120,110,92,0.5)';
+    ctx.beginPath();
+    ctx.moveTo(cx - r, top + s * 0.24);
+    ctx.lineTo(cx + r, top + s * 0.24);
+    ctx.stroke();
   }
   ctx.restore();
 }

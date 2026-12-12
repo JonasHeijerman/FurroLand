@@ -25,6 +25,7 @@ export class Input {
     this.handlers = {};
     this.enabled = true;
     this.pauseHeld = false;
+    this.armed = false;      // a board press is being tracked for a swipe or a tap
   }
 
   on(action, fn) { this.handlers[action] = fn; }
@@ -60,7 +61,16 @@ export class Input {
     let start = null;
     const SWIPE = 18;
     target.addEventListener('pointerdown', (e) => {
+      // Never claim a press that started on a button, a link or a form field — above all the
+      // buttons on the end-of-run cards. Capturing the pointer retargets the follow-up click to
+      // this element and the button silently does nothing, which is exactly how the "Level clear"
+      // buttons came to be dead to the mouse while every programmatic click still worked.
+      if (e.target.closest && e.target.closest('button, a, input, textarea, select, label, .overlay-card')) {
+        this.armed = false;
+        return;
+      }
       start = { x: e.clientX, y: e.clientY, t: performance.now() };
+      this.armed = true;
       target.setPointerCapture?.(e.pointerId);
     });
     target.addEventListener('pointerup', (e) => {

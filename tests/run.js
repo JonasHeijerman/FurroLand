@@ -1246,6 +1246,8 @@ const SHIPPED = [
   '09-the-whistle-fields.json', '10-the-turning-tide.json',
   '11-the-slipway.json', '12-the-guard-room.json',
   '13-upstream-downstream.json', '14-the-ice-mill.json', '15-the-hollow-wood.json',
+  '16-the-thorn-garden.json', '17-gallery-of-gazers.json', '18-heavy-lifting.json',
+  '19-night-shift.json', '20-the-long-way-home.json',
 ];
 
 describe('Shipped maps', () => {

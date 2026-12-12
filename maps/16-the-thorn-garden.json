@@ -1,0 +1,29 @@
+{
+  "name": "The Thorn Garden",
+  "author": "Furroland",
+  "version": 1,
+  "mode": "realtime",
+  "size": { "cols": 12, "rows": 12 },
+  "tiles": [
+    "############",
+    "#S.........#",
+    "#.##....##.#",
+    "#.******...#",
+    "#.##....##.#",
+    "#...>......#",
+    "#.******...#",
+    "#.##....##.#",
+    "#......***.#",
+    "#.....<....#",
+    "#.........F#",
+    "############"
+  ],
+  "entities": [
+    { "kind": "hopper", "x": 5, "y": 7 },
+    { "kind": "hopper", "x": 8, "y": 1 }
+  ],
+  "powers": [],
+  "pom": { "color": "#3b82f6" },
+  "lives": 3,
+  "hint": "Hedges of thorns are walkable — they just cost a life. The gaps at the ends are free, if slow."
+}

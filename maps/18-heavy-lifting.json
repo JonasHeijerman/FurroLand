@@ -1,0 +1,29 @@
+{
+  "name": "Heavy Lifting",
+  "author": "Furroland",
+  "version": 1,
+  "mode": "realtime",
+  "size": { "cols": 12, "rows": 12 },
+  "tiles": [
+    "############",
+    "#S.........#",
+    "#.#.##.###.#",
+    "#.#..#...#.#",
+    "#.####.#.#.#",
+    "#....#.#.#.#",
+    "####.#.#.#.#",
+    "#....#...#.#",
+    "#.##...###.#",
+    "#....*.....#",
+    "#.........F#",
+    "############"
+  ],
+  "entities": [
+    { "kind": "heave", "x": 8, "y": 9 },
+    { "kind": "heave", "x": 8, "y": 3 }
+  ],
+  "powers": [],
+  "pom": { "color": "#3b82f6" },
+  "lives": 3,
+  "hint": "A Heave does not bite — it shoves. Line up with one and you will be walked down a row; the spike on row nine is only a life, not the run."
+}
